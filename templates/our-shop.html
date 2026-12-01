@@ -33,6 +33,20 @@
 
         <div class="container-shop">
 
+            {% for game in games %}
+            <div class="shop-card">
+                <img src="{{ game.image_url }}" alt="{{ game.title }}" />
+                <div class="shop-card-content">
+                    <h3><a href="/product/{{ game.id }}">{{ game.title }}</a></h3>
+                    <p>{{ game.category }}</p>
+                    <p>Standard Edition: ${{ game.standard_price }}</p>
+                    <div class="shop-card-btn">
+                        <a href="/product/{{ game.id }}">Explore</a>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+
             <!-- card 1 -->
             <div class="shop-card">
                 <img src="{{ url_for('static', filename='images/top-game-02.jpg') }}" />
@@ -177,6 +191,8 @@
                 </div>
             </div>
 
+
+            {% endfor %}
         </div>
 
         </section>  

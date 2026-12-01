@@ -66,3 +66,18 @@ def get_user_by_email(email):
     user = conn.execute("SELECT * FROM users WHERE email = ?", (email,)).fetchone()
     conn.close()
     return user
+
+
+def get_dashboard_stats():
+    """Calculate summary statistics for the admin dashboard."""
+    conn = get_connection()
+    # Count unique customers who placed at least one order
+    customers_count = conn.execute("SELECT COUNT(DISTINCT user_id) FROM orders").fetchone()[0]
+    orders_count = conn.execute("SELECT COUNT(*) FROM orders").fetchone()[0]
+    games_count = conn.execute("SELECT COUNT(*) FROM games").fetchone()[0]
+    conn.close()
+    return {
+        "customers_count": customers_count,
+        "orders_count": orders_count,
+        "games_count": games_count,
+    }
