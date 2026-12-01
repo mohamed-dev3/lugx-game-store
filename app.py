@@ -34,7 +34,7 @@ from database.db import (
 load_dotenv()
 
 llm_client = OpenAI(
-    base_url="http://localhost:31416/v1",
+    base_url=os.getenv("LLM_BASE_URL", "http://localhost:31416/v1"),
     api_key=os.getenv("FREELLM_API_KEY")
 )
 
