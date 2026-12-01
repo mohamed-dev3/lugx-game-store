@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ category_name|default('Games', true) }} Games{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style-our-shop.css') }}">
+{% endblock %}
+
+{% block hero %}
+<section class="hero">
+    <div class="hero-content-shop">
+        <span class="hero-subtitle">GAME CATEGORY</span>
+        <h1 class="hero-content">{{ category_name|default('Games', true) }}</h1>
+        <p class="hero-description">Explore games in this category.</p>
+        <form class="hero-search" action="/shop" method="GET">
+            <input type="search" name="q" placeholder="Search Games...">
+            <button type="submit" aria-label="Search games">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            </button>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<main class="main-container">
+    <section class="shop-games">
+        <div class="shop-layout">
+            <aside class="category-sidebar" aria-label="Browse game categories">
+                <div class="category-sidebar-heading">
+                    <span>Browse</span>
+                    <h2>Categories</h2>
+                </div>
+                <nav class="category-links">
+                    <a class="category-link" href="/shop"><span>All Games</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                    <a class="category-link" href="/category/Action"><span>Action</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                    <a class="category-link" href="/category/Adventure"><span>Adventure</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                    <a class="category-link" href="/category/Sports"><span>Sports</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                    <a class="category-link" href="/category/Racing"><span>Racing</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                    <a class="category-link" href="/category/RPG"><span>RPG</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                </nav>
+            </aside>
+
+            <div class="container-shop">
+                {% for game in games %}
+                <div class="shop-card">
+                    <img src="{{ game.image_url }}" alt="{{ game.title }}">
+                    <div class="shop-card-content">
+                        <h3><a href="/product/{{ game.id }}">{{ game.title }}</a></h3>
+                        <p>{{ game.category }}</p>
+                        <p>Standard Edition: ${{ game.standard_price }}</p>
+                        <div class="shop-card-btn">
+                            <a href="/product/{{ game.id }}">Explore</a>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <p class="category-empty-state">There are no games in this category yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

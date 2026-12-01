@@ -28,13 +28,27 @@
             <div class="product-info-box">
                 <h2>BUY {{ game_title }} Standard Edition</h2>
                 <span class="price">${{ standard_price }}</span>
-                <a href="/cart" class="add-to-cart-btn">Add to Cart</a>
+                <form class="product-purchase-form" method="POST" action="/cart/add/{{ game.id|default(1, true) }}">
+                    <input type="hidden" name="edition" value="standard">
+                    <div class="product-quantity">
+                        <label for="standard-quantity">Quantity</label>
+                        <input id="standard-quantity" type="number" name="quantity" value="1" min="1" required>
+                    </div>
+                    <button type="submit" class="add-to-cart-btn">Add to Cart</button>
+                </form>
             </div>
 
             <div class="product-info-box">
                 <h2>BUY {{ game_title }} Ultimate Edition</h2>
                 <span class="price">${{ ultimate_price }}</span>
-                <a href="/cart" class="add-to-cart-btn">Add to Cart</a>
+                <form class="product-purchase-form" method="POST" action="/cart/add/{{ game.id|default(1, true) }}">
+                    <input type="hidden" name="edition" value="ultimate">
+                    <div class="product-quantity">
+                        <label for="ultimate-quantity">Quantity</label>
+                        <input id="ultimate-quantity" type="number" name="quantity" value="1" min="1" required>
+                    </div>
+                    <button type="submit" class="add-to-cart-btn">Add to Cart</button>
+                </form>
             </div>
         </section>
 

@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+
+{% block title %}Payment Receipt{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style-checkout.css') }}">
+{% endblock %}
+
+{% block hero %}{% endblock %}
+
+{% block content %}
+{% set receipt_items = items|default(cart_items|default([], true), true) %}
+<main class="main-container receipt-page">
+    <section class="receipt-card" aria-labelledby="receipt-title">
+        <header class="receipt-heading">
+            <span class="payment-success-badge"><i class="fa-solid fa-check" aria-hidden="true"></i> Payment confirmed</span>
+            <h1 id="receipt-title">Thank you for your purchase!</h1>
+            <p>Your games are ready in your library.</p>
+        </header>
+
+        <dl class="receipt-details">
+            <div><dt>Transaction ID</dt><dd>{{ transaction_id|default('Pending confirmation', true) }}</dd></div>
+            <div><dt>Payment method</dt><dd>{{ payment_method|default('LUGX Credit', true) }}</dd></div>
+            <div><dt>Total paid</dt><dd>${{ '%.2f'|format(total|default(0.00, true)|float) }}</dd></div>
+        </dl>
+
+        <section class="receipt-games" aria-labelledby="receipt-games-title">
+            <h2 id="receipt-games-title">Purchased Games</h2>
+            {% for item in receipt_items %}
+            <article class="receipt-game-item">
+                <div class="receipt-game-title">
+                    <h3>{{ item.title|default(item.game_title|default('Purchased game', true), true) }}</h3>
+                    <p>{{ item.edition|default('Standard Edition', true) }}</p>
+                </div>
+                <div class="receipt-key">
+                    <span>Activation key</span>
+                    <code>{{ item.game_key|default('Key unavailable', true) }}</code>
+                </div>
+            </article>
+            {% else %}
+            <p class="receipt-empty">Your purchased game keys will appear here.</p>
+            {% endfor %}
+        </section>
+
+        <a class="view-library-button" href="/profile">View Games in My Profile</a>
+    </section>
+</main>
+{% endblock %}

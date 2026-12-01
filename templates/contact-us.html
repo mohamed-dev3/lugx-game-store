@@ -15,11 +15,23 @@
         <section class="contact-section">
             <div class="contact-container">
                 <h2>Contact Us</h2>
-                <form class="contact-form">
+                {% if success_message %}
+                <div class="contact-success-banner" role="status">{{ success_message }}</div>
+                {% endif %}
+                <form class="contact-form" method="POST" action="/contact">
+                    <div class="form-group">
+                        <label for="name">Your Name:</label>
+                        <input type="text" id="name" name="name" autocomplete="name" required>
+                    </div>
                     
                     <div class="form-group">
                         <label for="email">Your Email:</label>
-                        <input type="email" id="email" name="email" required>
+                        <input type="email" id="email" name="email" autocomplete="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject:</label>
+                        <input type="text" id="subject" name="subject" required>
                     </div>
 
                     <div class="form-group">

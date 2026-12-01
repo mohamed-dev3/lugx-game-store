@@ -1,0 +1,190 @@
+/* Checkout gateway and payment receipt */
+.checkout-page,
+.receipt-page {
+    padding: 150px 24px 80px;
+}
+
+.checkout-card,
+.receipt-card {
+    width: min(680px, 100%);
+    margin: 0 auto;
+    padding: clamp(24px, 5vw, 42px);
+    border: 1px solid rgb(23 119 140 / 8%);
+    border-radius: 24px;
+    background: #ffffff;
+    box-shadow: 0 12px 36px rgb(23 119 140 / 11%);
+}
+
+.gateway-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 26px;
+}
+
+.gateway-lock {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 16px;
+    background: #eff9fb;
+    color: #17778C;
+    font-size: 20px;
+}
+
+.gateway-eyebrow {
+    color: #ee626b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+}
+
+.gateway-header h1 {
+    margin-top: 3px;
+    color: #151515;
+    font-size: clamp(21px, 4vw, 28px);
+    line-height: 1.25;
+}
+
+.checkout-order-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: #17778C;
+    color: #ffffff;
+}
+
+.checkout-order-total span { font-size: 14px; }
+.checkout-order-total strong { font-size: 27px; }
+
+.checkout-method-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 2px;
+    border-bottom: 1px solid #eeeeee;
+    color: #666666;
+    font-size: 14px;
+}
+
+.checkout-method-row strong { color: #171717; text-align: right; }
+
+.simulation-note {
+    margin: 18px 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #fff7e8;
+    color: #76551d;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.payment-fields {
+    display: grid;
+    gap: 16px;
+    margin: 18px 0 22px;
+    padding: 20px;
+    border: 1px solid #e6e6e6;
+    border-radius: 16px;
+}
+
+.payment-fields legend {
+    padding: 0 7px;
+    color: #151515;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.checkout-field { display: grid; min-width: 0; gap: 7px; }
+.checkout-field-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.65fr); gap: 14px; }
+.checkout-field label { color: #333333; font-size: 13px; font-weight: 600; }
+.checkout-field input { width: 100%; min-height: 48px; padding: 11px 13px; border: 1px solid #dddddd; border-radius: 11px; background: #F7F7F7; color: #171717; font: inherit; font-size: 14px; }
+.checkout-field input:focus { border-color: #17778C; outline: 2px solid rgb(23 119 140 / 15%); }
+
+.wallet-summary {
+    display: grid;
+    gap: 14px;
+    margin: 22px 0;
+    padding: 20px;
+    border: 1px solid #d8ebee;
+    border-radius: 16px;
+    background: #f6fbfc;
+}
+
+.wallet-summary-line { display: flex; justify-content: space-between; gap: 14px; color: #666666; font-size: 14px; }
+.wallet-summary-line strong { color: #171717; white-space: nowrap; }
+.wallet-remaining { padding-top: 14px; border-top: 1px solid #d8ebee; color: #171717; font-weight: 700; }
+.wallet-remaining strong { color: #17778C; }
+
+.confirm-payment-button,
+.view-library-button {
+    display: flex;
+    width: 100%;
+    min-height: 50px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 25px;
+    background: #ee626b;
+    color: #ffffff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.confirm-payment-button:hover,
+.view-library-button:hover { transform: translateY(-2px); background: #e6535e; }
+.back-to-cart-link { display: block; margin-top: 16px; color: #17778C; font-size: 13px; font-weight: 600; text-align: center; }
+.back-to-cart-link:hover { color: #ee626b; }
+
+/* Receipt */
+.receipt-card { width: min(760px, 100%); }
+.receipt-heading { margin-bottom: 26px; text-align: center; }
+.payment-success-badge { display: inline-flex; min-height: 34px; align-items: center; gap: 8px; padding: 0 13px; border-radius: 18px; background: #e8f7ed; color: #247a40; font-size: 12px; font-weight: 700; }
+.receipt-heading h1 { margin: 17px 0 7px; color: #151515; font-size: clamp(27px, 4vw, 36px); line-height: 1.2; }
+.receipt-heading p { color: #666666; font-size: 14px; }
+.receipt-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 18px; border-radius: 16px; background: #F7F7F7; }
+.receipt-details div { min-width: 0; }
+.receipt-details dt { margin-bottom: 6px; color: #777777; font-size: 10px; font-weight: 600; text-transform: uppercase; }
+.receipt-details dd { color: #171717; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.receipt-games { margin: 26px 0; }
+.receipt-games h2 { margin-bottom: 12px; color: #151515; font-size: 19px; }
+.receipt-game-item { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 16px 0; border-top: 1px solid #eeeeee; }
+.receipt-game-title { min-width: 0; }
+.receipt-game-title h3 { color: #171717; font-size: 15px; overflow-wrap: anywhere; }
+.receipt-game-title p { margin-top: 4px; color: #17778C; font-size: 12px; }
+.receipt-key { display: grid; max-width: 52%; gap: 5px; text-align: right; }
+.receipt-key span { color: #777777; font-size: 10px; text-transform: uppercase; }
+.receipt-key code { color: #17778C; font-size: 12px; overflow-wrap: anywhere; }
+.receipt-empty { padding: 20px 0; color: #666666; text-align: center; }
+
+@media (max-width: 768px) {
+    .checkout-page,
+    .receipt-page { padding: 144px 20px 64px; }
+}
+
+@media (max-width: 480px) {
+    .checkout-page,
+    .receipt-page { padding: 132px 16px 52px; }
+    .checkout-card,
+    .receipt-card { padding: 23px 18px; border-radius: 20px; }
+    .gateway-header { gap: 11px; }
+    .gateway-lock { width: 44px; height: 44px; border-radius: 13px; font-size: 17px; }
+    .gateway-header h1 { font-size: 21px; }
+    .checkout-order-total { padding: 16px; }
+    .checkout-order-total strong { font-size: 24px; }
+    .payment-fields { padding: 17px 14px; }
+    .checkout-field-row { grid-template-columns: minmax(0, 1fr); }
+    .receipt-details { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .receipt-game-item { align-items: flex-start; flex-direction: column; gap: 12px; }
+    .receipt-key { max-width: 100%; text-align: left; }
+}

@@ -36,6 +36,14 @@
 .secure-checkout { margin-top: 13px; color: #777777; font-size: 12px; text-align: center; }
 .cart-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 .cart-empty-message { padding: 28px 12px; color: #666666; text-align: center; }
+.cart-empty-state { padding: 30px 12px !important; color: #666666 !important; text-align: center; }
+.balance-line strong { color: #17778C !important; }
+.cart-checkout-form { display: grid; gap: 10px; margin-top: 20px; }
+.cart-checkout-form label { color: #444444; font-size: 13px; font-weight: 600; }
+.cart-checkout-form select { width: 100%; min-height: 46px; padding: 10px 13px; border: 1px solid #dddddd; border-radius: 12px; background: #F7F7F7; color: #171717; font: inherit; font-size: 14px; }
+.cart-checkout-form select:focus { border-color: #17778C; outline: 2px solid rgb(23 119 140 / 15%); }
+.cart-checkout-form .summary-total { margin-top: 12px; }
+.cart-checkout-form .checkout-button { margin-top: 8px; }
 
 @media (max-width: 900px) {
     .cart-layout { grid-template-columns: 1fr; }

@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initializeChatWidget();
     initializeShopSearch();
     initializeCart();
+    initializeCarousels();
 
     function initializeChatWidget() {
         const form = document.querySelector(".chat-form");
@@ -67,6 +68,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!form || !searchInput || cards.length === 0) return;
 
+        const queryFromUrl = new URLSearchParams(window.location.search).get("q") || "";
+        searchInput.value = queryFromUrl;
+
         function filterCards() {
             const query = searchInput.value.trim().toLocaleLowerCase();
 
@@ -77,9 +81,20 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         searchInput.addEventListener("input", filterCards);
-        form.addEventListener("submit", (event) => {
-            event.preventDefault();
-            filterCards();
+        form.addEventListener("submit", filterCards);
+        filterCards();
+    }
+
+    function initializeCarousels() {
+        document.querySelectorAll(".carousel-arrow").forEach((button) => {
+            button.addEventListener("click", () => {
+                const target = document.getElementById(button.dataset.carouselTarget);
+                if (!target) return;
+
+                const direction = Number(button.dataset.direction) || 1;
+                const distance = Math.max(target.clientWidth * 0.8, 240);
+                target.scrollBy({ left: direction * distance, behavior: "smooth" });
+            });
         });
     }
 

@@ -13,8 +13,8 @@
                 <h1 class="hero-subtitle">OUR SHOP</h1>
                 <h2 class="hero-content">Browse Our Games</h2>
                 <p class="hero-description">Find your favorite games and discover new adventures.</p>
-                <form class="hero-search">
-                    <input type="text" placeholder="Search Games...">
+                <form class="hero-search" action="/shop" method="GET">
+                    <input type="search" name="q" placeholder="Search Games..." value="{{ request.args.get('q', '') }}">
                     <button type="submit">
                         <i class="fa-sharp fa-regular fa-magnifying-glass"></i>
                     </button>
@@ -30,6 +30,23 @@
         
 
         <section class="shop-games">
+
+        <div class="shop-layout">
+
+        <aside class="category-sidebar" aria-label="Filter games by category">
+            <div class="category-sidebar-heading">
+                <span>Browse</span>
+                <h2>Categories</h2>
+            </div>
+            <nav class="category-links">
+                <a class="category-link" href="/shop"><span>All Games</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                <a class="category-link" href="/category/Action"><span>Action</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                <a class="category-link" href="/category/Adventure"><span>Adventure</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                <a class="category-link" href="/category/Sports"><span>Sports</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                <a class="category-link" href="/category/Racing"><span>Racing</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                <a class="category-link" href="/category/RPG"><span>RPG</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+            </nav>
+        </aside>
 
         <div class="container-shop">
 
@@ -193,6 +210,8 @@
 
 
             {% endfor %}
+        </div>
+
         </div>
 
         </section>  

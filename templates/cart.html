@@ -9,6 +9,18 @@
 {% block hero %}{% endblock %}
 
 {% block content %}
+{% set cart_amount = namespace(value=0.0) %}
+{% if cart_items is defined %}
+    {% for item in cart_items %}
+        {% set cart_amount.value = cart_amount.value + ((item.unit_price|default(0, true)|float) * (item.quantity|default(1, true)|int)) %}
+    {% endfor %}
+{% else %}
+    {% set cart_amount.value = 97.98 %}
+{% endif %}
+{% set order_amount = namespace(value=cart_amount.value) %}
+{% if total is defined and total is not none %}
+    {% set order_amount.value = total|float %}
+{% endif %}
 <main class="main-container cart-page">
     <section class="cart-section" aria-labelledby="cart-title">
         <header class="cart-page-heading">
@@ -31,6 +43,39 @@
                             </tr>
                         </thead>
                         <tbody>
+                            {% if cart_items is defined %}
+                                {% for item in cart_items %}
+                                {% set item_quantity = item.quantity|default(1, true)|int %}
+                                {% set item_price = item.unit_price|default(0, true)|float %}
+                                <tr class="cart-item">
+                                    <td class="cart-product-cell">
+                                        <img src="{{ item.image_url|default(url_for('static', filename='images/top-game-02.jpg'), true) }}" alt="{{ item.title|default('Game cover', true) }} cover">
+                                        <div>
+                                            <h2>{{ item.title|default('Untitled game', true) }}</h2>
+                                            <p>{{ item.edition|default('Standard Edition', true) }}</p>
+                                        </div>
+                                    </td>
+                                    <td data-label="Price" class="cart-price">${{ '%.2f'|format(item_price) }}</td>
+                                    <td data-label="Quantity">
+                                        <div class="quantity-control" aria-label="Quantity for {{ item.title|default('game', true) }}">
+                                            <button type="button" aria-label="Decrease quantity">−</button>
+                                            <input type="number" name="quantity" value="{{ item_quantity }}" min="1" aria-label="Quantity">
+                                            <button type="button" aria-label="Increase quantity">+</button>
+                                        </div>
+                                    </td>
+                                    <td data-label="Total" class="cart-price">${{ '%.2f'|format(item_price * item_quantity) }}</td>
+                                    <td class="cart-remove-cell">
+                                        <form method="POST" action="/cart/remove/{{ item.id }}">
+                                            <button class="remove-item" type="submit">Remove</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td class="cart-empty-state" colspan="5">Your cart is empty. Browse the shop to find your next game.</td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
                             <tr class="cart-item">
                                 <td class="cart-product-cell">
                                     <img src="{{ url_for('static', filename='images/ea-fc27.avif') }}" alt="EA SPORTS FC 27 cover">
@@ -40,12 +85,16 @@
                                 <td data-label="Quantity">
                                     <div class="quantity-control" aria-label="Quantity for EA SPORTS FC 27">
                                         <button type="button" aria-label="Decrease quantity">−</button>
-                                        <input type="number" value="1" min="1" aria-label="Quantity">
+                                        <input type="number" name="quantity" value="1" min="1" aria-label="Quantity">
                                         <button type="button" aria-label="Increase quantity">+</button>
                                     </div>
                                 </td>
                                 <td data-label="Total" class="cart-price">$67.99</td>
-                                <td class="cart-remove-cell"><button class="remove-item" type="button">Remove</button></td>
+                                <td class="cart-remove-cell">
+                                    <form method="POST" action="/cart/remove/1">
+                                        <button class="remove-item" type="submit">Remove</button>
+                                    </form>
+                                </td>
                             </tr>
                             <tr class="cart-item">
                                 <td class="cart-product-cell">
@@ -56,13 +105,18 @@
                                 <td data-label="Quantity">
                                     <div class="quantity-control" aria-label="Quantity for Battle Royale PUBG">
                                         <button type="button" aria-label="Decrease quantity">−</button>
-                                        <input type="number" value="1" min="1" aria-label="Quantity">
+                                        <input type="number" name="quantity" value="1" min="1" aria-label="Quantity">
                                         <button type="button" aria-label="Increase quantity">+</button>
                                     </div>
                                 </td>
                                 <td data-label="Total" class="cart-price">$29.99</td>
-                                <td class="cart-remove-cell"><button class="remove-item" type="button">Remove</button></td>
+                                <td class="cart-remove-cell">
+                                    <form method="POST" action="/cart/remove/2">
+                                        <button class="remove-item" type="submit">Remove</button>
+                                    </form>
+                                </td>
                             </tr>
+                            {% endif %}
                         </tbody>
                     </table>
                 </div>
@@ -71,10 +125,21 @@
 
             <aside class="order-summary" aria-labelledby="summary-title">
                 <h2 id="summary-title">Order Summary</h2>
-                <div class="summary-line"><span>Subtotal</span><strong>$97.98</strong></div>
-                <div class="summary-line"><span>Taxes</span><span>Calculated at checkout</span></div>
-                <div class="summary-total"><span>Estimated total</span><strong>$97.98</strong></div>
-                <button class="checkout-button" type="button">Proceed to Checkout</button>
+                <div class="summary-line"><span>Subtotal</span><strong>${{ '%.2f'|format(order_amount.value) }}</strong></div>
+                <div class="summary-line balance-line">
+                    <span>LUGX Credit balance</span>
+                    <strong>${{ '%.2f'|format(user_balance|default(100.00, true)|float) }}</strong>
+                </div>
+                <form class="cart-checkout-form" method="POST" action="/checkout">
+                    <label for="cart-payment-method">Payment method</label>
+                    <select id="cart-payment-method" name="payment_method" required>
+                        <option value="LUGX Credit" {% if payment_method|default('LUGX Credit', true) == 'LUGX Credit' %}selected{% endif %}>LUGX Credit</option>
+                        <option value="Credit / Debit Card" {% if payment_method|default('', true) == 'Credit / Debit Card' %}selected{% endif %}>Credit / Debit Card</option>
+                        <option value="Mobile Wallet / InstaPay" {% if payment_method|default('', true) == 'Mobile Wallet / InstaPay' %}selected{% endif %}>Mobile Wallet / InstaPay</option>
+                    </select>
+                    <div class="summary-total"><span>Estimated total</span><strong>${{ '%.2f'|format(order_amount.value) }}</strong></div>
+                    <button class="checkout-button" type="submit">Proceed to Checkout</button>
+                </form>
                 <p class="secure-checkout">Secure checkout · Instant delivery</p>
             </aside>
         </div>

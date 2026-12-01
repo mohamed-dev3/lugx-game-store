@@ -1,0 +1,337 @@
+/* Customer profile page */
+.profile-page {
+    padding: 150px 24px 80px;
+}
+
+.profile-dashboard {
+    width: min(1180px, 100%);
+    margin: 0 auto;
+}
+
+.profile-heading {
+    margin-bottom: 28px;
+}
+
+.profile-eyebrow {
+    color: #ee626b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.profile-heading h1 {
+    margin: 5px 0 7px;
+    color: #151515;
+    font-size: clamp(30px, 4vw, 40px);
+    line-height: 1.2;
+}
+
+.profile-heading p {
+    color: #666666;
+    font-size: 15px;
+}
+
+.profile-panel {
+    margin-bottom: 24px;
+    padding: clamp(20px, 3vw, 30px);
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 8px 28px rgb(23 119 140 / 9%);
+}
+
+.profile-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.profile-panel-heading h2 {
+    margin-top: 4px;
+    color: #151515;
+    font-size: 22px;
+    line-height: 1.35;
+}
+
+.profile-avatar,
+.payment-icon,
+.orders-icon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 15px;
+    background: #eff9fb;
+    color: #17778C;
+    font-size: 20px;
+}
+
+.profile-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 20px;
+}
+
+.profile-form-group {
+    display: grid;
+    min-width: 0;
+    gap: 7px;
+}
+
+.profile-form-group label {
+    color: #292929;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.profile-form-group label span {
+    color: #777777;
+    font-weight: 400;
+}
+
+.profile-form-group input,
+.profile-form-group select {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 14px;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    background: #F7F7F7;
+    color: #171717;
+    font: inherit;
+    font-size: 14px;
+}
+
+.profile-form-group input:focus,
+.profile-form-group select:focus {
+    border-color: #17778C;
+    outline: 2px solid rgb(23 119 140 / 15%);
+}
+
+.profile-form-wide {
+    grid-column: 1 / -1;
+}
+
+.profile-form-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.profile-primary-button {
+    min-height: 46px;
+    padding: 0 23px;
+    border: 0;
+    border-radius: 23px;
+    background: #ee626b;
+    color: #ffffff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.profile-primary-button:hover {
+    transform: translateY(-2px);
+    background: #e6535e;
+}
+
+.saved-payment {
+    margin: -4px 0 18px;
+    color: #666666;
+    font-size: 14px;
+}
+
+.saved-payment strong {
+    color: #17778C;
+    font-weight: 600;
+}
+
+.payment-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.payment-form .profile-form-group {
+    width: min(420px, 100%);
+}
+
+.orders-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.orders-table th {
+    padding: 0 12px 14px;
+    border-bottom: 1px solid #e9e9e9;
+    color: #777777;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.orders-table td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #eeeeee;
+    color: #3f3f3f;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.orders-table td strong {
+    color: #171717;
+}
+
+.profile-key-cell {
+    text-align: right;
+}
+
+.profile-key-button {
+    display: inline-flex;
+    min-height: 36px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    border-radius: 18px;
+    background: #17778C;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    list-style: none;
+    white-space: nowrap;
+}
+
+.profile-key-button::-webkit-details-marker { display: none; }
+.profile-key-button::marker { content: ''; }
+.key-reveal[open] .profile-key-button { background: #ee626b; }
+.key-reveal code { display: block; max-width: 220px; margin-top: 8px; overflow-wrap: anywhere; color: #17778C; font-size: 11px; }
+
+.orders-empty-state {
+    padding: 30px 12px !important;
+    color: #666666 !important;
+    text-align: center;
+}
+
+.profile-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .profile-page {
+        padding: 144px 20px 64px;
+    }
+
+    .payment-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .payment-form .profile-form-group {
+        width: 100%;
+    }
+
+    .orders-table-wrap {
+        overflow: visible;
+    }
+
+    .orders-table,
+    .orders-table tbody {
+        display: block;
+    }
+
+    .orders-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+    }
+
+    .profile-order-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 14px 0;
+        border-bottom: 1px solid #eeeeee;
+    }
+
+    .orders-table td {
+        display: block;
+        padding: 0 8px;
+        border: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .orders-table td[data-label]::before {
+        display: block;
+        margin-bottom: 5px;
+        color: #777777;
+        content: attr(data-label);
+        font-size: 10px;
+        text-transform: uppercase;
+    }
+
+    .profile-key-cell {
+        align-self: end;
+        justify-self: end;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-page {
+        padding: 132px 16px 52px;
+    }
+
+    .profile-heading {
+        margin-bottom: 22px;
+    }
+
+    .profile-panel {
+        padding: 20px 16px;
+    }
+
+    .profile-form {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .profile-form-wide {
+        grid-column: auto;
+    }
+
+    .profile-form-actions,
+    .profile-form-actions .profile-primary-button,
+    .payment-form > .profile-primary-button {
+        width: 100%;
+    }
+
+    .profile-panel-heading h2 {
+        font-size: 20px;
+    }
+
+    .profile-order-row {
+        gap: 12px 4px;
+    }
+
+    .orders-table td {
+        padding-right: 4px;
+        padding-left: 4px;
+        font-size: 13px;
+    }
+}

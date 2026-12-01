@@ -8,6 +8,11 @@
 .product-info-box .price { margin-top: 20px; color: #17778C; font-size: 25px; font-weight: 700; }
 .add-to-cart-btn { display: flex; min-height: 46px; align-items: center; justify-content: center; margin-top: auto; padding: 0 22px; border-radius: 24px; background: #ee626b; color: #ffffff; font-size: 14px; font-weight: 600; transition: background 0.2s, transform 0.2s; }
 .add-to-cart-btn:hover { transform: translateY(-2px); background: #e6535e; }
+.product-purchase-form { display: grid; width: 100%; gap: 12px; margin-top: auto; }
+.product-quantity { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #555555; font-size: 13px; }
+.product-quantity input { width: 82px; min-height: 40px; padding: 6px 10px; border: 1px solid #dddddd; border-radius: 10px; background: #F7F7F7; color: #171717; font: inherit; text-align: center; }
+.product-quantity input:focus { border-color: #17778C; outline: 2px solid rgb(23 119 140 / 15%); }
+.product-purchase-form .add-to-cart-btn { width: 100%; margin-top: 0; border: 0; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; }
 .game-description-section { margin-top: 34px; margin-bottom: 80px; }
 .game-info-container { padding: 30px; border-radius: 20px; background: #ffffff; box-shadow: 0 8px 28px rgb(23 119 140 / 8%); }
 .game-info-container h3 { margin-bottom: 12px; color: #151515; font-size: 24px; }

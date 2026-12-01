@@ -12,10 +12,10 @@
         <span class="hero-subtitle">WELCOME TO LUGX</span>
         <h1 class="hero-title">BEST GAMING SITE EVER</h1>
         <p class="hero-description">Your ultimate destination for the best gaming experience.</p>
-        <form class="hero-search">
-            <input type="text" placeholder="Search Games...">
-            <button type="submit">
-                <i class="fa-solid fa-magnifying-glass"></i>
+        <form class="hero-search" action="/shop" method="GET">
+            <input type="search" name="q" placeholder="Search Games...">
+            <button type="submit" aria-label="Search games">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
             </button>
         </form>
     </div>
@@ -27,109 +27,90 @@
 {% endblock %}
 
 {% block content %}
-    <main class="main-content">
-
-        <section class="trending-games">
-
-        <div class="trending-content">
+<main class="main-content">
+    <section class="trending-games" id="trending">
+        <div class="trending-content has-carousel">
             <h2>Trending Games</h2>
-
-            <div class="trending-btn">
-                <a href="#">more</a>
+            <div class="carousel-controls" aria-label="Trending games carousel controls">
+                <button class="carousel-arrow" type="button" data-carousel-target="trending-cards" data-direction="-1" aria-label="Previous trending games">&lt;</button>
+                <button class="carousel-arrow" type="button" data-carousel-target="trending-cards" data-direction="1" aria-label="Next trending games">&gt;</button>
             </div>
+            <div class="trending-btn"><a href="/shop">more</a></div>
         </div>
 
-        <div class="container-trending-cards">
-            <!-- card 1 -->
+        <div class="container-trending-cards" id="trending-cards">
+            {% for game in games %}
             <div class="trending-card">
-                <img class="main-image" src="{{ url_for('static', filename='images/top-game-02.jpg') }}" />
+                <img class="main-image" src="{{ game.image_url }}" alt="{{ game.title }}">
                 <div class="trending-card-content">
-                    <h3>Battle Royale PUBG</h3>
-                    <p>Action</p>
+                    <h3>{{ game.title }}</h3>
+                    <p>{{ game.category }}</p>
                 </div>
-                <a class="trending-card-link" href="#"><img src="{{ url_for('static', filename='images/online-shopping.png') }}"></a>
+                <a class="trending-card-link" href="/product/{{ game.id|default(1, true) }}" aria-label="View {{ game.title }}">
+                    <img src="{{ url_for('static', filename='images/online-shopping.png') }}" alt="">
+                </a>
             </div>
-            <!-- card 2 -->
+            {% else %}
+            <!-- Static cards are shown when Flask has no games to display. -->
             <div class="trending-card">
-                <img class="main-image" src="{{ url_for('static', filename='images/top-game-02.jpg') }}" />
-                <div class="trending-card-content">
-                    <h3>Battle Royale PUBG</h3>
-                    <p>Action</p>
-                </div>
-                <a class="trending-card-link" href="#"><img src="{{ url_for('static', filename='images/online-shopping.png') }}"></a>
+                <img class="main-image" src="{{ url_for('static', filename='images/top-game-02.jpg') }}" alt="Battle Royale PUBG">
+                <div class="trending-card-content"><h3>Battle Royale PUBG</h3><p>Action</p></div>
+                <a class="trending-card-link" href="/product" aria-label="Explore Battle Royale PUBG"><img src="{{ url_for('static', filename='images/online-shopping.png') }}" alt=""></a>
             </div>
-            <!-- card 3 -->
             <div class="trending-card">
-                <img class="main-image" src="{{ url_for('static', filename='images/top-game-02.jpg') }}" />
-                <div class="trending-card-content">
-                    <h3>Battle Royale PUBG</h3>
-                    <p>Action</p>
-                </div>
-                <a class="trending-card-link" href="#"><img src="{{ url_for('static', filename='images/online-shopping.png') }}"></a>
+                <img class="main-image" src="{{ url_for('static', filename='images/top-game-02.jpg') }}" alt="Battle Royale PUBG">
+                <div class="trending-card-content"><h3>Battle Royale PUBG</h3><p>Action</p></div>
+                <a class="trending-card-link" href="/product" aria-label="Explore Battle Royale PUBG"><img src="{{ url_for('static', filename='images/online-shopping.png') }}" alt=""></a>
             </div>
+            <div class="trending-card">
+                <img class="main-image" src="{{ url_for('static', filename='images/top-game-02.jpg') }}" alt="Battle Royale PUBG">
+                <div class="trending-card-content"><h3>Battle Royale PUBG</h3><p>Action</p></div>
+                <a class="trending-card-link" href="/product" aria-label="Explore Battle Royale PUBG"><img src="{{ url_for('static', filename='images/online-shopping.png') }}" alt=""></a>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
 
+    <section class="most-played">
+        <div class="most-played-content has-carousel">
+            <h2>Most Played</h2>
+            <div class="carousel-controls" aria-label="Most played games carousel controls">
+                <button class="carousel-arrow" type="button" data-carousel-target="most-played-cards" data-direction="-1" aria-label="Previous most played games">&lt;</button>
+                <button class="carousel-arrow" type="button" data-carousel-target="most-played-cards" data-direction="1" aria-label="Next most played games">&gt;</button>
+            </div>
+            <div class="most-played-btn"><a href="/shop">more</a></div>
         </div>
 
-        </section>
-
-        <section class="most-played">
-
-            <div class="most-played-content">
-                <h2>Most Played</h2>
-
-                <div class="most-played-btn">
-                    <a href="#">more</a>
+        <div class="container-most-played-cards" id="most-played-cards">
+            {% for game in games %}
+            <div class="most-played-card">
+                <img src="{{ game.image_url }}" alt="{{ game.title }}">
+                <div class="most-played-card-content">
+                    <h3>{{ game.title }}</h3>
+                    <p>{{ game.category }}</p>
+                    <div class="most-played-btn"><a href="/product/{{ game.id|default(1, true) }}">Explore</a></div>
                 </div>
             </div>
-
-            <div class="container-most-played-cards">
-                <!-- card 1 -->
-                <div class="most-played-card">
-                    <img src="{{ url_for('static', filename='images/top-game-02.jpg') }}" />
-                    <div class="most-played-card-content">
-                        <h3>Battle Royale PUBG</h3>
-                        <p>Action</p>
-                        <div class="most-played-btn">
-                            <a class="link-most-btn" href="#">Explore</a>
-                        </div>
-                    </div>
-                </div>
-                <!-- card 2 -->
-                <div class="most-played-card">
-                    <img src="{{ url_for('static', filename='images/top-game-02.jpg') }}" />
-                    <div class="most-played-card-content">
-                        <h3>Battle Royale PUBG</h3>
-                        <p>Action</p>
-                        <div class="most-played-btn">
-                            <a href="#">Explore</a>
-                        </div>
-                    </div>
-                </div>
-                <!-- card 3 -->
-                <div class="most-played-card">
-                    <img src="{{ url_for('static', filename='images/top-game-02.jpg') }}" />
-                    <div class="most-played-card-content">
-                        <h3>Battle Royale PUBG</h3>
-                        <p>Action</p>
-                        <div class="most-played-btn">
-                            <a href="#">Explore</a>
-                        </div>
-                    </div>
-                </div>
-                <!-- card 4 -->
-                <div class="most-played-card">
-                    <img src="{{ url_for('static', filename='images/top-game-02.jpg') }}" />
-                    <div class="most-played-card-content">
-                        <h3>Battle Royale PUBG</h3>
-                        <p>Action</p>
-                        <div class="most-played-btn">
-                            <a href="#">Explore</a>
-                        </div>
-                    </div>
-                </div>
+            {% else %}
+            <!-- Static cards are shown when Flask has no games to display. -->
+            <div class="most-played-card">
+                <img src="{{ url_for('static', filename='images/top-game-02.jpg') }}" alt="Battle Royale PUBG">
+                <div class="most-played-card-content"><h3>Battle Royale PUBG</h3><p>Action</p><div class="most-played-btn"><a href="/product">Explore</a></div></div>
             </div>
-
-        </section>
-
-    </main>
+            <div class="most-played-card">
+                <img src="{{ url_for('static', filename='images/top-game-02.jpg') }}" alt="Battle Royale PUBG">
+                <div class="most-played-card-content"><h3>Battle Royale PUBG</h3><p>Action</p><div class="most-played-btn"><a href="/product">Explore</a></div></div>
+            </div>
+            <div class="most-played-card">
+                <img src="{{ url_for('static', filename='images/top-game-02.jpg') }}" alt="Battle Royale PUBG">
+                <div class="most-played-card-content"><h3>Battle Royale PUBG</h3><p>Action</p><div class="most-played-btn"><a href="/product">Explore</a></div></div>
+            </div>
+            <div class="most-played-card">
+                <img src="{{ url_for('static', filename='images/top-game-02.jpg') }}" alt="Battle Royale PUBG">
+                <div class="most-played-card-content"><h3>Battle Royale PUBG</h3><p>Action</p><div class="most-played-btn"><a href="/product">Explore</a></div></div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</main>
 {% endblock %}

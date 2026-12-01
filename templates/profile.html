@@ -1,0 +1,127 @@
+{% extends "layout.html" %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style-profile.css') }}">
+{% endblock %}
+
+{% block hero %}{% endblock %}
+
+{% block content %}
+{% set profile_user = user|default({}, true) %}
+<main class="main-container profile-page">
+    <div class="profile-dashboard">
+        <header class="profile-heading">
+            <span class="profile-eyebrow">YOUR ACCOUNT</span>
+            <h1>My Profile</h1>
+            <p>Manage your account, payment preference, and game purchases.</p>
+        </header>
+
+        <section class="profile-panel profile-info-panel" aria-labelledby="profile-info-title">
+            <div class="profile-panel-heading">
+                <div>
+                    <span class="profile-eyebrow">PERSONAL DETAILS</span>
+                    <h2 id="profile-info-title">Profile Information</h2>
+                </div>
+                <span class="profile-avatar" aria-hidden="true">
+                    <i class="fa-solid fa-user"></i>
+                </span>
+            </div>
+
+            <form class="profile-form" method="POST" action="/profile/update">
+                <div class="profile-form-group">
+                    <label for="profile-username">Username</label>
+                    <input id="profile-username" name="username" type="text"
+                           value="{{ profile_user.username|default('', true) }}" autocomplete="username" required>
+                </div>
+                <div class="profile-form-group">
+                    <label for="profile-email">Email</label>
+                    <input id="profile-email" name="email" type="email"
+                           value="{{ profile_user.email|default('', true) }}" autocomplete="email" required>
+                </div>
+                <div class="profile-form-group profile-form-wide">
+                    <label for="profile-new-password">New Password <span>(optional)</span></label>
+                    <input id="profile-new-password" name="new_password" type="password"
+                           placeholder="Leave blank to keep your current password" autocomplete="new-password">
+                </div>
+                <div class="profile-form-actions profile-form-wide">
+                    <button class="profile-primary-button" type="submit">Save Profile</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="profile-panel payment-panel" aria-labelledby="payment-title">
+            <div class="profile-panel-heading">
+                <div>
+                    <span class="profile-eyebrow">CHECKOUT PREFERENCE</span>
+                    <h2 id="payment-title">Payment Method</h2>
+                </div>
+                <span class="payment-icon" aria-hidden="true"><i class="fa-regular fa-credit-card"></i></span>
+            </div>
+
+            <p class="saved-payment">
+                Currently saved: <strong>{{ profile_user.payment_method|default('No payment method saved', true) }}</strong>
+            </p>
+            <form class="payment-form" method="POST" action="/profile/payment">
+                <div class="profile-form-group">
+                    <label for="payment-method">Preferred payment method</label>
+                    <select id="payment-method" name="payment_method" required>
+                        <option value="" disabled {% if not profile_user.payment_method|default('', true) %}selected{% endif %}>Choose a payment method</option>
+                        <option value="Card ending in 1234" {% if profile_user.payment_method|default('', true) == 'Card ending in 1234' %}selected{% endif %}>Card ending in 1234</option>
+                        <option value="Mobile Wallet" {% if profile_user.payment_method|default('', true) == 'Mobile Wallet' %}selected{% endif %}>Mobile Wallet</option>
+                        <option value="Store Credit" {% if profile_user.payment_method|default('', true) == 'Store Credit' %}selected{% endif %}>Store Credit</option>
+                    </select>
+                </div>
+                <button class="profile-primary-button" type="submit">Save Payment Method</button>
+            </form>
+        </section>
+
+        <section class="profile-panel orders-panel" aria-labelledby="orders-title">
+            <div class="profile-panel-heading">
+                <div>
+                    <span class="profile-eyebrow">YOUR LIBRARY</span>
+                    <h2 id="orders-title">Purchased Games &amp; Order History</h2>
+                </div>
+                <span class="orders-icon" aria-hidden="true"><i class="fa-solid fa-gamepad"></i></span>
+            </div>
+
+            <div class="orders-table-wrap">
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Game</th>
+                            <th scope="col">Edition</th>
+                            <th scope="col">Price Paid</th>
+                            <th scope="col">Purchase Date</th>
+                            <th scope="col"><span class="profile-sr-only">Game key</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders|default([], true) %}
+                        <tr class="profile-order-row">
+                            <td data-label="Game"><strong>{{ order.game_title|default(order.game.title|default('Purchased game', true), true) }}</strong></td>
+                            <td data-label="Edition">{{ order.edition|default('Standard Edition', true) }}</td>
+                            <td data-label="Price Paid">${{ order.price_paid|default(order.price|default('0.00', true), true) }}</td>
+                            <td data-label="Purchase Date">{{ order.purchase_date|default(order.created_at|default('—', true), true) }}</td>
+                            <td class="profile-key-cell">
+                                <details class="key-reveal">
+                                    <summary class="profile-key-button">Show Key</summary>
+                                    <code>{{ order.game_key|default('Key unavailable', true) }}</code>
+                                </details>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td class="orders-empty-state" colspan="5">
+                                Your purchased games will appear here after your first order.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</main>
+{% endblock %}

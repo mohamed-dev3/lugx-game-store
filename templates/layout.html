@@ -27,7 +27,9 @@
         <header class="header-container">
             <nav class="nav-bar"> <!-- Navigation Bar -->
                 <div class="logo"> <!-- Logo image -->
-                    <img src="{{ url_for('static', filename='images/logo.png') }}" class="logo-image" alt="LUGX Logo">
+                    <a href="/" aria-label="LUGX home">
+                        <img src="{{ url_for('static', filename='images/logo.png') }}" class="logo-image" alt="LUGX Logo">
+                    </a>
                 </div>
 
                 <div class="nav-links"> <!-- Navigation links -->
@@ -35,9 +37,17 @@
                     <a href="/shop">Our Shop</a>
                     <a href="/contact">Contact Us</a>
                     <a class="cart-nav-link" href="/cart" aria-label="Shopping cart"><span aria-hidden="true">🛒</span></a>
+                    {% if session.get('user_id') %}
+                    <a class="profile-nav-link" href="/profile">
+                        <i class="fa-solid fa-user" aria-hidden="true"></i>
+                        <span>{{ session.get('username', 'Profile') }}</span>
+                    </a>
+                    <a class="logout-nav-link" href="/logout">Logout</a>
+                    {% else %}
                     <div class="sign-in-btn"> <!-- Sign In button -->
                         <a href="/signin">Sign In</a>
                     </div>
+                    {% endif %}
                 </div>
             </nav>
         </header>
@@ -62,9 +72,9 @@
 
             <div class="mid-footer">
                 <div class="mid-footer-links">
-                    <a href="#">Get Support</a>
-                    <a href="#">About LUGX</a>
-                    <a href="#">My Account</a>
+                    <a href="/contact">Get Support</a>
+                    <a href="/#trending">About LUGX</a>
+                    <a href="/profile">My Account</a>
                 </div>
             </div>
 
