@@ -1,0 +1,869 @@
+/* --- 1. Global Reset & Variables --- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif; /* أو أي خط أساسي بتستعمله */
+    background-color: #F7F7F7;
+    color: var(--light-color);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* header container */
+
+.header-container {
+    background-color: #1FA4C2; 
+    width: 100%;
+    padding: 26px 0;
+    border-radius: 0px 0px 44px 44px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: 100%;
+    padding: 26px 0;
+    background-color: #1FA4C2;
+    border-radius: 0 0 44px 44px;
+
+}
+
+
+/* شريط التنقل وحصر العرض لـ 1440px ووضعه في منتصف الشاشة */
+.nav-bar {
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 68px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+}
+
+/* تنسيق اللوجو */
+.logo {
+    width: 196px;
+    height: 74px;
+}
+
+.logo-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* روابط التنقل */
+.nav-links {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.nav-links > a {
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    text-decoration: none;
+    transition: 0.9s;
+    
+}
+
+.nav-links > a:hover {
+    color: #ee626b;
+    transform: scale(1.12);
+}
+
+/* زرار تسجيل الدخول */
+.sign-in-btn {
+    background-color: #ee626b;
+    width: 101px;
+    height: 54px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+    padding: 13px 15px;
+}
+
+.sign-in-btn a {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 500;
+    text-decoration: none;
+    height: 28px;
+    width: 71px;
+}
+
+.sign-in-btn:hover {
+    opacity: 0.9;
+}
+
+.hero-shell {
+    position: relative;
+    overflow: hidden;
+    background-color: #17778C;
+    border-radius: 0 0 50px 50px;
+}
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #17778C;
+    margin: 0 auto;
+    border-radius: 0 0 50px 50px; 
+    padding-bottom: 60px;
+    min-height: 720px;
+    padding: 130px 68px 50px;
+    max-width: 1440px;
+}
+
+.hero-content {
+    color: #ffffff;
+}
+
+.hero-content span {
+    font-size: 20px;
+    font-weight: 300;
+    margin-bottom: 11px;
+    color: #ee626b;
+}
+
+.hero-content h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 13px;
+}
+
+.hero-content p {
+    font-size: 20px;
+    font-weight: 350;
+    margin-bottom: 72px;
+    width: 321px;
+    height: 60px;
+}
+
+.hero-content .hero-search {
+    position: relative;
+    width: 400px;
+}
+
+.hero-content .hero-search input {
+    width: 100%;
+    height: 55px;
+    border-radius: 30px;
+    padding: 0 55px 0 20px;
+    box-sizing: border-box;
+}
+
+.hero-content .hero-search button {
+    position: absolute;
+    top: 50%;
+    right: 23px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    padding: 8px;
+}
+
+.hero-shell .hero .hero-img img {
+    border-radius: 40px;
+}
+
+/* finsh header */
+
+/* main content */
+
+/* trending games */
+.trending-games {
+    max-width: 1440px;
+    width: 100%;
+    padding: 0 68px;
+    margin-top: 80px;
+    box-sizing: border-box;
+    margin: 80px auto 0;   
+}
+
+.trending-games .trending-content {
+    align-items: center;
+    gap: 20px;
+    display: grid;
+    grid-template-columns: max-content;
+    grid-template-rows: auto auto;
+    row-gap: 4px;
+    justify-content: start;
+}
+
+.trending-games .trending-content h2 {
+    font-size: 38px;
+    font-weight: 700;
+    color: #000000;
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+}
+
+.trending-games .trending-content .trending-btn {
+    background-color: #ee626b;
+    width: 85px;
+    height: 32px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    right: 20px;
+    box-sizing: border-box;
+    transition: opacity 0.3s;
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: end;
+    position: static;
+    padding: 0;
+    margin: 0;
+    justify-content: center;
+}
+
+.trending-games .trending-content .trending-btn a {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 200;
+    text-decoration: none;
+    height: 30px;
+    width: 53px;
+}
+
+.trending-games .trending-content .trending-btn:hover {
+    opacity: 0.9;
+}
+
+.trending-games .container-trending-cards {
+    display: flex;
+    gap: 100px;
+    margin-top: 40px;
+    overflow-x: auto;
+    padding-bottom: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+.trending-games .container-trending-cards .trending-card {
+    background-color: #B8B3B3;
+    width: 338px;
+    height: 422px;
+    border-radius: 20px;
+    position: relative;
+}
+
+.trending-games .container-trending-cards .trending-card .main-image {
+    width: 100%;
+    height: 60%;
+    border-radius: 20px;
+    object-fit: quantity;
+}
+
+.trending-games .container-trending-cards .trending-card .trending-card-content {
+    padding: 20px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.trending-games .container-trending-cards .trending-card .trending-card-link {
+    right: 20px;
+    position: absolute
+}
+
+.trending-games .container-trending-cards .trending-card .trending-card-link img {
+    width: 43px;
+    height: 43px;
+}
+/* finsh trending games */
+
+/* most played */
+.most-played {
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 68px;
+    margin-top: 100px;
+    position: relative;
+}
+
+.most-played .most-played-content {
+    display: grid;
+    grid-template-columns: max-content;
+    grid-template-rows: auto auto;
+    row-gap: 4px;
+    margin-bottom: 0;
+}
+
+.most-played .most-played-content h2 {
+    font-size: 38px;
+    font-weight: 700;
+    color: #000000;
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+}
+
+.most-played .most-played-content .most-played-btn {
+    background-color: #EE626B;
+    width: 85px;
+    height: 32px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+    padding: 13px 15px;
+    position: static;
+    margin: 0;
+    padding: 0 16px;
+    width: auto;
+    min-width: 85px;
+    height: 40px;
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: end;
+    width: 85px;
+    height: 40px;
+    padding: 0;
+    margin: 0;
+    position: static;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+}
+
+.most-played .most-played-content .most-played-btn a {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 200;
+    text-decoration: none;
+    height: 30px;
+    width: 53px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.most-played .container-most-played-cards {
+    display: flex;
+    gap: 100px;
+    margin-top: 40px;
+    overflow-x: auto;
+    padding-bottom: 20px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.most-played .container-most-played-cards .most-played-card {
+    background-color: #B8B3B3;
+    width: 240px;
+    height: 380px;
+    border-radius: 20px;
+    position: relative;
+}
+
+.most-played .container-most-played-cards .most-played-card img {
+    width: 100%;
+    height: 60%;
+    border-radius: 20px;
+    object-fit: quantity;
+}
+
+.most-played .container-most-played-cards .most-played-card .most-played-card-content {
+    padding: 20px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.most-played .container-most-played-cards .most-played-card .most-played-card-content p {
+    color: #17778C;
+}
+
+.most-played .container-most-played-cards .most-played-card .most-played-card-content .most-played-btn {
+    background-color: #EE626B;
+    width: 85px;
+    height: 32px;
+    border-radius: 16px;
+    transition: 0.3s;
+    margin-top: 26px;
+    position: absolute;
+    right: 20px;
+}
+
+.most-played .container-most-played-cards .most-played-card .most-played-card-content .most-played-btn a {
+    color: #fff;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: auto;
+}
+
+/* Footer content */
+
+.footer-content {
+    background-color: #1FA4C2; 
+    width: 100%;
+    padding: 0px 0;
+    border-radius: 44px 44px 0px 0px;
+    height: 180px;
+    margin-top: 100px;
+}
+
+.footer-container {
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 68px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-logo {
+    width: 143px;
+    height: 54px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.footer-description {
+    color: #000000;
+    font-size: 13px;
+    font-weight: 400;
+    text-decoration: none;
+    transition: 0.9s;
+    width: 434px;
+    height: 59px;
+
+}
+
+.mid-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 90px;
+    margin-bottom: 58px;
+}
+
+.mid-footer-links {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+}
+
+.right-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* تعديل اسم الكلاس ليتطابق مع الـ HTML */
+.social-links {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    margin-top: 110px;
+    margin-bottom: 30px;
+}
+
+/* تنسيق أيقونات السوشيال ميديا في الفوتر بشكل محدد عشان ماتبوظش باقي اللينكات */
+.social-links a {
+    color: #ffffff;
+    font-size: 22px;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    color: #ee626b;
+    transform: scale(1.12);
+}
+
+/* ظبط روابط المنتصف في الفوتر برضه لو محتاجة تنسيق */
+.mid-footer-links {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.mid-footer-links a {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 400;
+    transition: 0.3s;
+}
+
+.mid-footer-links a:hover {
+    color: #ee626b;
+}
+
+/* Responsive layout */
+@media (max-width: 992px) {
+    .nav-bar {
+        gap: 20px;
+        padding-right: 32px;
+        padding-left: 32px;
+    }
+
+    .logo {
+        width: 168px;
+        height: 64px;
+        flex: 0 0 auto;
+    }
+
+    .nav-links {
+        gap: clamp(10px, 1.6vw, 18px);
+    }
+
+    .nav-links > a {
+        font-size: clamp(14px, 1.7vw, 18px);
+    }
+
+    .sign-in-btn {
+        width: 86px;
+        height: 46px;
+        padding: 0 10px;
+        flex: 0 0 auto;
+    }
+
+    .sign-in-btn a {
+        width: auto;
+        height: auto;
+        font-size: 15px;
+    }
+
+    .hero {
+        min-height: 0;
+        flex-direction: column;
+        justify-content: center;
+        gap: 34px;
+        padding: 160px 32px 52px;
+        text-align: center;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(28px, 4vw, 36px);
+    }
+
+    .hero-content p {
+        width: min(100%, 500px);
+        height: auto;
+        margin: 0 auto 28px;
+    }
+
+    .hero-content .hero-search {
+        width: min(100%, 440px);
+        margin: 0 auto;
+    }
+
+    .hero-shell .hero .hero-img {
+        width: min(100%, 440px);
+    }
+
+    .hero-shell .hero .hero-img img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .trending-games,
+    .most-played {
+        padding-right: 32px;
+        padding-left: 32px;
+    }
+
+    .trending-games .container-trending-cards,
+    .most-played .container-most-played-cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        overflow: visible;
+        justify-content: initial;
+        align-items: stretch;
+    }
+
+    .trending-games .container-trending-cards .trending-card,
+    .most-played .container-most-played-cards .most-played-card {
+        width: 100%;
+        height: auto;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .trending-games .container-trending-cards .trending-card .main-image,
+    .most-played .container-most-played-cards .most-played-card img {
+        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+    }
+
+    .trending-games .container-trending-cards .trending-card .trending-card-content,
+    .most-played .container-most-played-cards .most-played-card .most-played-card-content {
+        min-width: 0;
+        min-height: 132px;
+        padding: 18px;
+    }
+
+    .trending-games .container-trending-cards .trending-card .trending-card-link {
+        top: auto;
+        bottom: 18px;
+    }
+
+    .most-played .container-most-played-cards .most-played-card .most-played-card-content .most-played-btn {
+        top: auto;
+        right: 18px;
+        bottom: 18px;
+    }
+
+    .footer-content {
+        height: auto;
+        min-height: 180px;
+        padding: 28px 0;
+    }
+
+    .footer-container {
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 24px;
+        padding-right: 32px;
+        padding-left: 32px;
+    }
+
+    .footer-description {
+        width: min(100%, 434px);
+        height: auto;
+    }
+
+    .mid-footer,
+    .social-links {
+        margin: 0;
+    }
+
+    .mid-footer-links {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-container {
+        padding: 12px 0;
+    }
+
+    .nav-bar {
+        flex-direction: column;
+        justify-content: center;
+        gap: 10px;
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .logo {
+        width: 148px;
+        height: 54px;
+    }
+
+    .nav-links {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 16px;
+    }
+
+    .nav-links > a {
+        font-size: clamp(13px, 2.2vw, 16px);
+    }
+
+    .sign-in-btn {
+        width: 78px;
+        height: 38px;
+        border-radius: 14px;
+    }
+
+    .sign-in-btn a {
+        font-size: 13px;
+    }
+
+    .hero {
+        gap: 28px;
+        padding: 184px 24px 44px;
+    }
+
+    .hero-content span {
+        font-size: 17px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(25px, 6vw, 32px);
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .trending-games,
+    .most-played {
+        margin-top: 64px;
+        padding-right: 24px;
+        padding-left: 24px;
+    }
+
+    .trending-games .container-trending-cards,
+    .most-played .container-most-played-cards {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .trending-games .trending-content h2,
+    .most-played .most-played-content h2 {
+        font-size: clamp(26px, 5vw, 34px);
+    }
+
+    .footer-content {
+        margin-top: 64px;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+        padding-right: 24px;
+        padding-left: 24px;
+        text-align: center;
+    }
+
+    .left-footer,
+    .mid-footer,
+    .right-footer {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .footer-logo {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .mid-footer-links,
+    .social-links {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-bar {
+        gap: 8px;
+    }
+
+    .nav-links {
+        gap: 7px 11px;
+    }
+
+    .nav-links > a {
+        font-size: 12px;
+    }
+
+    .sign-in-btn {
+        width: 70px;
+        height: 34px;
+        padding: 0 6px;
+    }
+
+    .sign-in-btn a {
+        font-size: 12px;
+    }
+
+    .hero {
+        gap: 24px;
+        padding: 176px 16px 36px;
+    }
+
+    .hero-content h1 {
+        font-size: 26px;
+    }
+
+    .hero-content p {
+        margin-bottom: 22px;
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    .hero-content .hero-search input {
+        height: 50px;
+        padding-right: 48px;
+    }
+
+    .hero-content .hero-search button {
+        right: 12px;
+    }
+
+    .trending-games,
+    .most-played {
+        margin-top: 48px;
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .trending-games .container-trending-cards .trending-card .trending-card-content,
+    .most-played .container-most-played-cards .most-played-card .most-played-card-content {
+        padding: 16px;
+    }
+
+    .footer-container {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .footer-description {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    body .chat-widget {
+        bottom: 20px;
+        left: 20px;
+    }
+
+    body .chat-toggle {
+        width: 54px;
+        height: 54px;
+        font-size: 23px;
+    }
+
+    body .chat-panel {
+        width: min(320px, calc(100vw - 40px));
+    }
+}
+
+

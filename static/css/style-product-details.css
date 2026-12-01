@@ -1,0 +1,42 @@
+/* Product details page */
+.product-details-hero, .game-description-section { width: min(1200px, calc(100% - 48px)); margin-right: auto; margin-left: auto; }
+.product-details-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) repeat(2, minmax(210px, 0.9fr)); align-items: stretch; gap: 22px; padding-top: 160px; }
+.product-image { min-width: 0; overflow: hidden; border-radius: 24px; background: #B8B3B3; box-shadow: 0 10px 30px rgb(23 119 140 / 10%); }
+.game-image { width: 100%; height: 100%; min-height: 320px; object-fit: cover; }
+.product-info-box { display: flex; min-height: 320px; flex-direction: column; align-items: flex-start; padding: 26px 22px; border-radius: 20px; background: #ffffff; box-shadow: 0 10px 30px rgb(23 119 140 / 10%); }
+.product-info-box h2 { color: #151515; font-size: clamp(18px, 2vw, 23px); line-height: 1.4; }
+.product-info-box .price { margin-top: 20px; color: #17778C; font-size: 25px; font-weight: 700; }
+.add-to-cart-btn { display: flex; min-height: 46px; align-items: center; justify-content: center; margin-top: auto; padding: 0 22px; border-radius: 24px; background: #ee626b; color: #ffffff; font-size: 14px; font-weight: 600; transition: background 0.2s, transform 0.2s; }
+.add-to-cart-btn:hover { transform: translateY(-2px); background: #e6535e; }
+.game-description-section { margin-top: 34px; margin-bottom: 80px; }
+.game-info-container { padding: 30px; border-radius: 20px; background: #ffffff; box-shadow: 0 8px 28px rgb(23 119 140 / 8%); }
+.game-info-container h3 { margin-bottom: 12px; color: #151515; font-size: 24px; }
+.game-info-container p { max-width: 850px; color: #555555; font-size: 15px; line-height: 1.8; }
+@media (max-width: 900px) { .product-details-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); } .product-image { grid-column: 1 / -1; } .game-image { max-height: 420px; } }
+@media (max-width: 560px) { .product-details-hero, .game-description-section { width: calc(100% - 32px); } .product-details-hero { grid-template-columns: 1fr; gap: 16px; padding-top: 132px; } .product-image { grid-column: auto; } .game-image { min-height: 240px; max-height: 300px; } .product-info-box { min-height: 230px; padding: 22px; } .game-description-section { margin-top: 22px; margin-bottom: 56px; } .game-info-container { padding: 22px; } }
+
+@media (max-width: 992px) {
+    .product-details-hero {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding-top: 160px;
+    }
+
+    .product-image { grid-column: 1 / -1; }
+    .game-image { max-height: 420px; }
+}
+
+@media (max-width: 768px) {
+    .product-details-hero,
+    .game-description-section { width: calc(100% - 40px); }
+    .product-details-hero { gap: 18px; padding-top: 144px; }
+}
+
+@media (max-width: 480px) {
+    .product-details-hero,
+    .game-description-section { width: calc(100% - 32px); }
+    .product-details-hero { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 132px; }
+    .product-image { grid-column: auto; }
+    .game-image { min-height: 220px; max-height: 280px; }
+    .product-info-box { min-height: 220px; padding: 20px; }
+    .game-info-container { padding: 20px; }
+}

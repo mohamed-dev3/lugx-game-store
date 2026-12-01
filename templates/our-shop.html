@@ -1,0 +1,185 @@
+{% extends "layout.html" %}
+
+{% block title %}Our Shop{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style-our-shop.css') }}">
+{% endblock %}
+
+{% block hero %}
+<section class="hero"> <!-- Hero container -->
+
+            <div class="hero-content-shop">
+                <h1 class="hero-subtitle">OUR SHOP</h1>
+                <h2 class="hero-content">Browse Our Games</h2>
+                <p class="hero-description">Find your favorite games and discover new adventures.</p>
+                <form class="hero-search">
+                    <input type="text" placeholder="Search Games...">
+                    <button type="submit">
+                        <i class="fa-sharp fa-regular fa-magnifying-glass"></i>
+                    </button>
+                </form>
+            </div>
+
+        </section>
+{% endblock %}
+
+{% block content %}
+<main class="main-container">
+
+        
+
+        <section class="shop-games">
+
+        <div class="container-shop">
+
+            <!-- card 1 -->
+            <div class="shop-card">
+                <img src="{{ url_for('static', filename='images/top-game-02.jpg') }}" />
+                <div class="shop-card-content">
+                    <h3>Battle Royale PUBG</h3>
+                    <p>Action</p>
+                    <div class="shop-card-btn">
+                        <a href="/product">Explore</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 2 -->
+            <div class="shop-card">
+                <img src="{{ url_for('static', filename='images/top-game-02.jpg') }}" />
+                <div class="shop-card-content">
+                    <h3>Battle Royale PUBG</h3>
+                    <p>Action</p>
+                    <div class="shop-card-btn">
+                        <a href="/product">Explore</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 3 -->
+            <div class="shop-card">
+                <img src="{{ url_for('static', filename='images/top-game-02.jpg') }}" />
+                <div class="shop-card-content">
+                    <h3>Battle Royale PUBG</h3>
+                    <p>Action</p>
+                    <div class="shop-card-btn">
+                        <a href="/product">Explore</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 4 -->
+            <div class="shop-card">
+                <img src="{{ url_for('static', filename='images/top-game-02.jpg') }}" />
+                <div class="shop-card-content">
+                    <h3>Battle Royale PUBG</h3>
+                    <p>Action</p>
+                    <div class="shop-card-btn">
+                        <a href="/product">Explore</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 5 -->
+            <div class="shop-card">
+                <img src="{{ url_for('static', filename='images/top-game-02.jpg') }}" />
+                <div class="shop-card-content">
+                    <h3>Battle Royale PUBG</h3>
+                    <p>Action</p>
+                    <div class="shop-card-btn">
+                        <a href="/product">Explore</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- card 6 -->
+            <div class="shop-card">
+                <img src="{{ url_for('static', filename='images/top-game-02.jpg') }}" />
+                <div class="shop-card-content">
+                    <h3>Battle Royale PUBG</h3>
+                    <p>Action</p>
+                    <div class="shop-card-btn">
+                        <a href="/product">Explore</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- card 7 -->
+            <div class="shop-card">
+                <img src="{{ url_for('static', filename='images/top-game-02.jpg') }}" />
+                <div class="shop-card-content">
+                    <h3>Battle Royale PUBG</h3>
+                    <p>Action</p>
+                    <div class="shop-card-btn">
+                        <a href="/product">Explore</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- card 8 -->
+            <div class="shop-card">
+                <img src="{{ url_for('static', filename='images/top-game-02.jpg') }}" />
+                <div class="shop-card-content">
+                    <h3>Battle Royale PUBG</h3>
+                    <p>Action</p>
+                    <div class="shop-card-btn">
+                        <a href="/product">Explore</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- card 9 -->
+            <div class="shop-card">
+                <img src="{{ url_for('static', filename='images/top-game-02.jpg') }}" />
+                <div class="shop-card-content">
+                    <h3>Battle Royale PUBG</h3>
+                    <p>Action</p>
+                    <div class="shop-card-btn">
+                        <a href="/product">Explore</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- card 10 -->
+            <div class="shop-card">
+                <img src="{{ url_for('static', filename='images/top-game-02.jpg') }}" />
+                <div class="shop-card-content">
+                    <h3>Battle Royale PUBG</h3>
+                    <p>Action</p>
+                    <div class="shop-card-btn">
+                        <a href="/product">Explore</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- card 11 -->
+            <div class="shop-card">
+                <img src="{{ url_for('static', filename='images/top-game-02.jpg') }}" />
+                <div class="shop-card-content">
+                    <h3>Battle Royale PUBG</h3>
+                    <p>Action</p>
+                    <div class="shop-card-btn">
+                        <a href="/product">Explore</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 12 -->
+            <div class="shop-card">
+                <img src="{{ url_for('static', filename='images/top-game-02.jpg') }}" />
+                <div class="shop-card-content">
+                    <h3>Battle Royale PUBG</h3>
+                    <p>Action</p>
+                    <div class="shop-card-btn">
+                        <a href="/product">Explore</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        </section>  
+
+    </main>
+{% endblock %}

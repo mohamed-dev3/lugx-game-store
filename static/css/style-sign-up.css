@@ -1,0 +1,34 @@
+/* Sign-up page */
+.auth-section { display: flex; min-height: 720px; align-items: center; justify-content: center; padding: 150px 24px 72px; }
+.auth-container { width: min(480px, 100%); padding: clamp(24px, 5vw, 42px); border-radius: 24px; background: #ffffff; box-shadow: 0 12px 36px rgb(23 119 140 / 11%); }
+.auth-container h2 { margin-bottom: 24px; color: #151515; font-size: 32px; text-align: center; }
+.auth-form { display: grid; gap: 18px; }
+.auth-form .form-group { display: grid; gap: 7px; }
+.auth-form label { color: #333333; font-size: 14px; font-weight: 600; }
+.auth-form input[type="text"], .auth-form input[type="email"], .auth-form input[type="password"] { width: 100%; min-height: 48px; padding: 11px 14px; border: 1px solid #dddddd; border-radius: 12px; background: #F7F7F7; font: inherit; }
+.auth-form input:focus { border-color: #17778C; outline: 2px solid rgb(23 119 140 / 15%); }
+.form-options { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #555555; font-size: 13px; }
+.remember-me { display: flex; align-items: center; gap: 8px; }
+.remember-me input { accent-color: #17778C; }
+.social-login-buttons { display: grid; gap: 10px; }
+.social-btn { min-height: 46px; border: 1px solid #dddddd; border-radius: 23px; background: #ffffff; color: #333333; cursor: pointer; font: inherit; font-size: 13px; transition: border-color 0.2s, background 0.2s; }
+.social-btn:hover { border-color: #17778C; background: #f3fbfc; }
+.social-btn i { margin-right: 8px; color: #17778C; }
+.auth-form .form-btn-box { margin-top: 2px; }
+.auth-form .submit-btn { width: 100%; min-height: 48px; border: 0; border-radius: 24px; background: #ee626b; color: #ffffff; cursor: pointer; font: inherit; font-weight: 600; }
+.auth-form .submit-btn:hover { background: #e6535e; }
+.auth-switch { color: #666666; font-size: 13px; text-align: center; }
+.auth-switch a { color: #17778C; font-weight: 600; }
+.auth-switch a:hover { color: #ee626b; }
+@media (max-width: 560px) { .auth-section { min-height: 0; padding: 132px 16px 56px; } .auth-container h2 { font-size: 28px; } }
+
+@media (max-width: 768px) {
+    .auth-section { min-height: 0; padding: 144px 20px 64px; }
+}
+
+@media (max-width: 480px) {
+    .auth-section { padding: 132px 16px 52px; }
+    .auth-container { padding: 24px 18px; }
+    .auth-container h2 { font-size: 27px; }
+    .auth-form { gap: 16px; }
+}

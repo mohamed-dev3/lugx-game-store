@@ -1,0 +1,139 @@
+{% extends "layout.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style-admin.css') }}">
+{% endblock %}
+
+{% block hero %}{% endblock %}
+
+{% block content %}
+{% set dashboard_stats = stats|default({}, true) %}
+<main class="main-container admin-page">
+    <div class="admin-dashboard">
+        <header class="admin-heading">
+            <span class="admin-eyebrow">STORE MANAGEMENT</span>
+            <h1>Admin Dashboard</h1>
+            <p>Review store activity and manage the game catalog.</p>
+        </header>
+
+        <section class="admin-stats" aria-label="Store summary">
+            <article class="admin-stat-card">
+                <span class="admin-stat-icon" aria-hidden="true">👥</span>
+                <div>
+                    <p>Total Customers Who Purchased</p>
+                    <strong>{{ dashboard_stats.customers_count|default(0, true) }}</strong>
+                </div>
+            </article>
+            <article class="admin-stat-card">
+                <span class="admin-stat-icon" aria-hidden="true">🧾</span>
+                <div>
+                    <p>Total Orders</p>
+                    <strong>{{ dashboard_stats.orders_count|default(0, true) }}</strong>
+                </div>
+            </article>
+            <article class="admin-stat-card">
+                <span class="admin-stat-icon" aria-hidden="true">🎮</span>
+                <div>
+                    <p>Total Games in Store</p>
+                    <strong>{{ dashboard_stats.games_count|default(0, true) }}</strong>
+                </div>
+            </article>
+        </section>
+
+        <section class="admin-panel add-game-panel" aria-labelledby="add-game-title">
+            <div class="admin-panel-heading">
+                <div>
+                    <span class="admin-eyebrow">CATALOG</span>
+                    <h2 id="add-game-title">Add New Game</h2>
+                </div>
+            </div>
+
+            <form class="admin-game-form" method="POST" action="/admin/add-game">
+                <div class="admin-form-group">
+                    <label for="game-title">Game Title</label>
+                    <input id="game-title" name="title" type="text" placeholder="Enter the game title" required>
+                </div>
+                <div class="admin-form-group">
+                    <label for="game-category">Category / Genre</label>
+                    <input id="game-category" name="category" type="text" placeholder="e.g. Action, Sports" required>
+                </div>
+                <div class="admin-form-group admin-form-wide">
+                    <label for="game-image">Image URL or path</label>
+                    <input id="game-image" name="image_url" type="text" placeholder="/static/images/game-cover.jpg">
+                </div>
+                <div class="admin-form-group">
+                    <label for="standard-price">Standard Edition Price</label>
+                    <div class="admin-price-input">
+                        <span aria-hidden="true">$</span>
+                        <input id="standard-price" name="standard_price" type="number" min="0" step="0.01" placeholder="0.00" required>
+                    </div>
+                </div>
+                <div class="admin-form-group">
+                    <label for="ultimate-price">Ultimate Edition Price</label>
+                    <div class="admin-price-input">
+                        <span aria-hidden="true">$</span>
+                        <input id="ultimate-price" name="ultimate_price" type="number" min="0" step="0.01" placeholder="0.00" required>
+                    </div>
+                </div>
+                <div class="admin-form-group admin-form-wide">
+                    <label for="game-description">Game Description</label>
+                    <textarea id="game-description" name="description" rows="5" placeholder="Describe the game" required></textarea>
+                </div>
+                <div class="admin-form-actions admin-form-wide">
+                    <button class="admin-primary-button" type="submit">Add Game</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="admin-panel manage-games-panel" aria-labelledby="manage-games-title">
+            <div class="admin-panel-heading">
+                <div>
+                    <span class="admin-eyebrow">INVENTORY</span>
+                    <h2 id="manage-games-title">Manage Games</h2>
+                </div>
+                <span class="admin-table-count">{{ games|default([], true)|length }} games</span>
+            </div>
+
+            <div class="admin-table-wrap">
+                <table class="admin-games-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Game</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Standard</th>
+                            <th scope="col">Ultimate</th>
+                            <th scope="col"><span class="admin-sr-only">Actions</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for game in games|default([], true) %}
+                        <tr class="admin-game-row">
+                            <td class="admin-game-cell" data-label="Game">
+                                {% if game.image_url|default('', true) %}
+                                <img src="{{ game.image_url }}" alt="" loading="lazy">
+                                {% endif %}
+                                <strong>{{ game.title|default('Untitled game', true) }}</strong>
+                            </td>
+                            <td data-label="Category">{{ game.category|default('—', true) }}</td>
+                            <td data-label="Standard">${{ game.standard_price|default('0.00', true) }}</td>
+                            <td data-label="Ultimate">${{ game.ultimate_price|default('0.00', true) }}</td>
+                            <td class="admin-action-cell">
+                                <form method="POST" action="/admin/delete-game/{{ game.id|default('', true) }}">
+                                    <button class="admin-delete-button" type="submit">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td class="admin-empty-state" colspan="5">No games have been added yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</main>
+{% endblock %}

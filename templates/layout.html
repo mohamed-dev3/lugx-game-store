@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="lugx, lugx.com, game store, lugx game store">
+    <meta name="description"
+        content="LUGX is a leading online game store offering the latest video games for PC and consoles.">
+    <meta name="author" content="Mohamed Ahmed (mohamed-dev3)">
+    
+    <!-- Base global CSS file for all pages -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site-widgets.css') }}">
+    
+    <!-- Page-specific CSS block -->
+    {% block extra_css %}{% endblock %}
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <title>LUGX - {% block title %}Store{% endblock %}</title>
+</head>
+
+<body>
+
+    <div class="hero-shell"> <!-- Shared header shell across all pages -->
+
+        <header class="header-container">
+            <nav class="nav-bar"> <!-- Navigation Bar -->
+                <div class="logo"> <!-- Logo image -->
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" class="logo-image" alt="LUGX Logo">
+                </div>
+
+                <div class="nav-links"> <!-- Navigation links -->
+                    <a href="/">Home</a>
+                    <a href="/shop">Our Shop</a>
+                    <a href="/contact">Contact Us</a>
+                    <a class="cart-nav-link" href="/cart" aria-label="Shopping cart"><span aria-hidden="true">🛒</span></a>
+                    <div class="sign-in-btn"> <!-- Sign In button -->
+                        <a href="/signin">Sign In</a>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Dynamic hero section (leave empty in child templates if not needed) -->
+        {% block hero %}{% endblock %}
+
+    </div>
+
+    <!-- Main page content -->
+    {% block content %}{% endblock %}
+
+    <footer class="footer-content"> <!-- Shared footer across all pages -->
+        <section class="footer-container">
+            <div class="left-footer">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" class="footer-logo" alt="LUGX Logo">
+                <p class="footer-description">
+                    © 2026 LUGX Store. All rights reserved.
+                    <br>All trademarks are property of their respective owners in the US and other countries. VAT included in all prices where applicable.
+                </p>
+            </div>
+
+            <div class="mid-footer">
+                <div class="mid-footer-links">
+                    <a href="#">Get Support</a>
+                    <a href="#">About LUGX</a>
+                    <a href="#">My Account</a>
+                </div>
+            </div>
+
+            <div class="right-footer">
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+        </section>
+    </footer>
+
+    <details class="chat-widget">
+        <summary class="chat-toggle" aria-label="Open chat assistant">
+            <span aria-hidden="true">💬</span>
+            <span class="chat-sr-only">Open chat assistant</span>
+        </summary>
+        <section class="chat-panel" aria-label="Chat assistant">
+            <header class="chat-header">
+                <div>
+                    <h2>Need help?</h2>
+                    <p>Chat with the LUGX team</p>
+                </div>
+                <span class="chat-status" aria-label="Available"></span>
+            </header>
+            <div class="chat-history" aria-live="polite">
+                <p class="chat-message chat-message-assistant">Hi! How can we help you today?</p>
+            </div>
+            <form class="chat-form">
+                <label class="chat-sr-only" for="chat-message">Your message</label>
+                <input id="chat-message" type="text" placeholder="Write a message..." autocomplete="off">
+                <button type="button" aria-label="Send message">➤</button>
+            </form>
+        </section>
+    </details>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>

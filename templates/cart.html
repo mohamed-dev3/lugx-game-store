@@ -1,0 +1,83 @@
+{% extends "layout.html" %}
+
+{% block title %}Shopping Cart{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style-cart.css') }}">
+{% endblock %}
+
+{% block hero %}{% endblock %}
+
+{% block content %}
+<main class="main-container cart-page">
+    <section class="cart-section" aria-labelledby="cart-title">
+        <header class="cart-page-heading">
+            <span class="cart-eyebrow">YOUR SELECTION</span>
+            <h1 id="cart-title">Shopping Cart</h1>
+            <p>Review your games before checkout.</p>
+        </header>
+
+        <div class="cart-layout">
+            <div class="cart-items-panel">
+                <div class="cart-table-scroll">
+                    <table class="cart-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Game</th>
+                                <th scope="col">Price</th>
+                                <th scope="col">Quantity</th>
+                                <th scope="col">Total</th>
+                                <th scope="col"><span class="cart-sr-only">Remove</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="cart-item">
+                                <td class="cart-product-cell">
+                                    <img src="{{ url_for('static', filename='images/ea-fc27.avif') }}" alt="EA SPORTS FC 27 cover">
+                                    <div><h2>EA SPORTS FC™ 27</h2><p>Standard Edition</p></div>
+                                </td>
+                                <td data-label="Price" class="cart-price">$67.99</td>
+                                <td data-label="Quantity">
+                                    <div class="quantity-control" aria-label="Quantity for EA SPORTS FC 27">
+                                        <button type="button" aria-label="Decrease quantity">−</button>
+                                        <input type="number" value="1" min="1" aria-label="Quantity">
+                                        <button type="button" aria-label="Increase quantity">+</button>
+                                    </div>
+                                </td>
+                                <td data-label="Total" class="cart-price">$67.99</td>
+                                <td class="cart-remove-cell"><button class="remove-item" type="button">Remove</button></td>
+                            </tr>
+                            <tr class="cart-item">
+                                <td class="cart-product-cell">
+                                    <img src="{{ url_for('static', filename='images/top-game-02.jpg') }}" alt="PUBG game cover">
+                                    <div><h2>Battle Royale PUBG</h2><p>Action</p></div>
+                                </td>
+                                <td data-label="Price" class="cart-price">$29.99</td>
+                                <td data-label="Quantity">
+                                    <div class="quantity-control" aria-label="Quantity for Battle Royale PUBG">
+                                        <button type="button" aria-label="Decrease quantity">−</button>
+                                        <input type="number" value="1" min="1" aria-label="Quantity">
+                                        <button type="button" aria-label="Increase quantity">+</button>
+                                    </div>
+                                </td>
+                                <td data-label="Total" class="cart-price">$29.99</td>
+                                <td class="cart-remove-cell"><button class="remove-item" type="button">Remove</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <a class="continue-shopping" href="/shop">← Continue shopping</a>
+            </div>
+
+            <aside class="order-summary" aria-labelledby="summary-title">
+                <h2 id="summary-title">Order Summary</h2>
+                <div class="summary-line"><span>Subtotal</span><strong>$97.98</strong></div>
+                <div class="summary-line"><span>Taxes</span><span>Calculated at checkout</span></div>
+                <div class="summary-total"><span>Estimated total</span><strong>$97.98</strong></div>
+                <button class="checkout-button" type="button">Proceed to Checkout</button>
+                <p class="secure-checkout">Secure checkout · Instant delivery</p>
+            </aside>
+        </div>
+    </section>
+</main>
+{% endblock %}

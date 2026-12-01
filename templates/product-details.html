@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+
+{% block title %}Product Details{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style-product-details.css') }}">
+{% endblock %}
+
+{% block hero %}
+{% endblock %}
+
+{% block content %}
+{% set current_game = game|default({}, true) %}
+{% set game_title = current_game.title|default('EA SPORTS FC™ 27', true) %}
+{% set game_image = current_game.image_url|default(url_for('static', filename='images/ea-fc27.avif'), true) %}
+{% set standard_price = current_game.standard_price|default('67.99', true) %}
+{% set ultimate_price = current_game.ultimate_price|default('99.99', true) %}
+{% set game_description = current_game.description|default('EA SPORTS FC 27 delivers a realistic and immersive football experience with improved gameplay, stunning graphics, and updated teams. Build your dream squad, compete online, and enjoy the next generation of football simulation.', true) %}
+<main class="main-container">
+
+        <section class="product-details-hero">
+            
+            <div class="product-image">
+                <img src="{{ game_image }}" alt="{{ game_title }}" class="game-image">
+            </div>
+
+            
+            <div class="product-info-box">
+                <h2>BUY {{ game_title }} Standard Edition</h2>
+                <span class="price">${{ standard_price }}</span>
+                <a href="/cart" class="add-to-cart-btn">Add to Cart</a>
+            </div>
+
+            <div class="product-info-box">
+                <h2>BUY {{ game_title }} Ultimate Edition</h2>
+                <span class="price">${{ ultimate_price }}</span>
+                <a href="/cart" class="add-to-cart-btn">Add to Cart</a>
+            </div>
+        </section>
+
+        
+        <section class="game-description-section">
+            <div class="game-info-container">
+                <h3>Game Details</h3>
+                <p>{{ game_description }}</p>
+            </div>
+        </section>
+
+    </main>
+{% endblock %}

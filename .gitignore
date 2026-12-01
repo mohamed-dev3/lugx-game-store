@@ -1,0 +1,16 @@
+# Environment variables & API keys (NEVER push this to GitHub)
+.env
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Local SQLite database (keep schema.sql, ignore local binary DB if preferred)
+database/*.db
+
+# Virtual environments
+venv/
+.venv/
+
+# VS Code local settings
+.vscode/
