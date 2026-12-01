@@ -167,6 +167,18 @@
 .receipt-key code { color: #17778C; font-size: 12px; overflow-wrap: anywhere; }
 .receipt-empty { padding: 20px 0; color: #666666; text-align: center; }
 
+.checkout-page button,
+.receipt-page a,
+.checkout-card,
+.receipt-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.checkout-page button:hover,
+.receipt-page a:hover {
+    transform: translateY(-2px);
+}
+
 @media (max-width: 768px) {
     .checkout-page,
     .receipt-page { padding: 144px 20px 64px; }

@@ -38,7 +38,7 @@
             <div class="trending-btn"><a href="/shop">more</a></div>
         </div>
 
-        <div class="container-trending-cards" id="trending-cards">
+        <div class="container-trending-cards container-most-played-cards" id="trending-cards">
             {% for game in games %}
             <div class="trending-card">
                 <img class="main-image" src="{{ game.image_url }}" alt="{{ game.title }}">

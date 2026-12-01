@@ -220,6 +220,21 @@
     opacity: 0.9;
 }
 
+.shop-card,
+.shop-card-btn {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.shop-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgb(23 119 140 / 16%);
+}
+
+.shop-card-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgb(23 119 140 / 16%);
+}
+
 .shop-card-btn a {
     display: flex;
     width: 100%;
@@ -384,6 +399,16 @@
 
     .hero-shell .hero .hero-content-shop .hero-search {
         width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .shop-layout,
+    .shop-games,
+    .container-shop,
+    .category-sidebar {
+        min-width: 0;
+        max-width: 100%;
     }
 }
 

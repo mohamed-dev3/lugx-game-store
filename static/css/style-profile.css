@@ -232,6 +232,15 @@
     white-space: nowrap;
 }
 
+.profile-page button,
+.profile-panel {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.profile-page button:hover {
+    transform: translateY(-2px);
+}
+
 @media (max-width: 768px) {
     .profile-page {
         padding: 144px 20px 64px;

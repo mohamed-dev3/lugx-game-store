@@ -45,6 +45,17 @@
 .cart-checkout-form .summary-total { margin-top: 12px; }
 .cart-checkout-form .checkout-button { margin-top: 8px; }
 
+.cart-page button,
+.cart-page a,
+.cart-page .cart-items-panel,
+.cart-page .order-summary {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cart-page button:hover {
+    transform: translateY(-2px);
+}
+
 @media (max-width: 900px) {
     .cart-layout { grid-template-columns: 1fr; }
     .order-summary { width: min(100%, 520px); justify-self: end; }

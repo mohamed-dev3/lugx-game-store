@@ -92,7 +92,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (!target) return;
 
                 const direction = Number(button.dataset.direction) || 1;
-                const distance = Math.max(target.clientWidth * 0.8, 240);
+                const firstCard = target.querySelector(":scope > .trending-card, :scope > .most-played-card");
+                const styles = window.getComputedStyle(target);
+                const gap = Number.parseFloat(styles.columnGap || styles.gap) || 0;
+                const distance = firstCard
+                    ? firstCard.getBoundingClientRect().width + gap
+                    : Math.max(target.clientWidth * 0.8, 240);
                 target.scrollBy({ left: direction * distance, behavior: "smooth" });
             });
         });
