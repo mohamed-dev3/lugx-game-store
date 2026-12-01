@@ -1,6 +1,6 @@
 # LUGX Game Store — CS50x Final Project
 
-#### Video Demo: <URL HERE>
+#### Video Demo: https://youtu.be/kHNgmoynQyQ
 
 #### Description:
 Hello CS50x! My name is Mohamed Ahmed, and I live in Giza, Egypt. For my final project, I built **LUGX Game Store**, a full-stack web application for browsing and buying digital video games.
