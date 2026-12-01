@@ -8,8 +8,6 @@ from dotenv import load_dotenv
 from flask import Flask, jsonify, redirect, render_template, request, session, url_for
 from openai import OpenAI
 from werkzeug.security import check_password_hash, generate_password_hash
-from database.mongo_db import save_chat_log, save_contact_message #mongo_db.py is used to save chat logs and contact messages to MongoDB for logging and analysis.
-
 
 from database.db import (
     add_game,
@@ -20,6 +18,7 @@ from database.db import (
     get_all_games,
     get_dashboard_stats,
     get_game_by_id,
+    get_games_by_category,
     get_user_by_email,
     get_user_by_id,
     get_user_cart,
@@ -29,13 +28,14 @@ from database.db import (
     update_user_info,
     update_user_payment,
 )
+from database.mongo_db import save_chat_log, save_contact_message
 
 # Load environment variables from .env file
 load_dotenv()
 
 llm_client = OpenAI(
     base_url=os.getenv("LLM_BASE_URL", "http://localhost:31416/v1"),
-    api_key=os.getenv("FREELLM_API_KEY")
+    api_key=os.getenv("FREELLM_API_KEY"),
 )
 
 
@@ -63,6 +63,11 @@ def create_app() -> Flask:
     def shop():
         games = get_all_games()
         return render_template("our-shop.html", games=games)
+
+    @app.get("/category/<string:category_name>")
+    def category_page(category_name):
+        games = get_games_by_category(category_name)
+        return render_template("category.html", category_name=category_name, games=games)
 
     @app.get("/product")
     @app.get("/product/<int:game_id>")
@@ -130,7 +135,6 @@ def create_app() -> Flask:
         total = round(sum(item["unit_price"] * item["quantity"] for item in cart_items), 2)
         payment_method = request.form.get("payment_method", "LUGX Credit")
 
-        # Verify balance if paying with LUGX Credit Wallet
         if payment_method == "LUGX Credit":
             if user["balance"] < total:
                 return render_template(
@@ -142,7 +146,6 @@ def create_app() -> Flask:
                 )
             update_user_balance(user_id, round(user["balance"] - total, 2))
 
-        # Generate unique Transaction ID and activation keys for each purchased game
         transaction_id = "TXN-" + "".join(random.choices(string.digits, k=6))
         purchased_items = []
         for item in cart_items:
@@ -167,18 +170,17 @@ def create_app() -> Flask:
     @app.route("/contact", methods=["GET", "POST"])
     def contact():
         if request.method == "POST":
-            name = request.form.get("name", "").strip() #name, email, subject, and message are extracted from the contact form submission and saved to MongoDB using the save_contact_message function.
-            email = request.form.get("email", "").strip() #request.form.get retrieves the form data, and .strip() removes any leading or trailing whitespace.
-            subject = request.form.get("subject", "").strip() #subject = request.form.get("subject", "").strip() #subject is the subject of the contact message.
-            message = request.form.get("message", "").strip() #message is the actual content of the contact message.
-            save_contact_message(name, email, subject, message) # Save the contact message to MongoDB
+            name = request.form.get("name", "").strip()
+            email = request.form.get("email", "").strip()
+            subject = request.form.get("subject", "").strip()
+            message = request.form.get("message", "").strip()
+            save_contact_message(name, email, subject, message)
 
             return render_template(
                 "contact-us.html",
                 success_message=f"Thank you, {name or 'Gamer'}! Your message has been received by the LUGX Support Team.",
             )
         return render_template("contact-us.html")
-
 
     @app.route("/signin", methods=["GET", "POST"])
     def signin():
@@ -271,7 +273,14 @@ def create_app() -> Flask:
     def admin_add_game():
         title = request.form.get("title", "").strip()
         category = request.form.get("category", "").strip()
-        image_url = request.form.get("image_url", "").strip() or "/static/images/banner-image.jpg"
+        raw_image = request.form.get("image_url", "").strip()
+        if not raw_image:
+            image_url = "/static/images/banner-image.jpg"
+        elif raw_image.startswith("/") or raw_image.startswith("http"):
+            image_url = raw_image
+        else:
+            image_url = "/" + raw_image
+
         standard_price = float(request.form.get("standard_price", 0))
         ultimate_price = float(request.form.get("ultimate_price", 0))
         description = request.form.get("description", "").strip()
@@ -304,10 +313,10 @@ def create_app() -> Flask:
                 messages=[
                     {
                         "role": "system",
-                        "content": "You are the friendly gaming assistant for LUGX Store. Help users find video games and answer store questions concisely."
+                        "content": "You are the friendly gaming assistant for LUGX Store. Help users find video games and answer store questions concisely.",
                     },
-                    {"role": "user", "content": message}
-                ]
+                    {"role": "user", "content": message},
+                ],
             )
             reply = completion.choices[0].message.content
             save_chat_log(message, reply)
@@ -317,22 +326,6 @@ def create_app() -> Flask:
             return jsonify({"error": str(e), "reply": "Sorry, make sure FreeLLMAPI app is running."}), 500
 
     return app
-
-
-    @app.get("/category/<string:category_name>")
-    def category_page(category_name):
-        games = get_games_by_category(category_name)
-        return render_template("category.html", category_name=category_name, games=games)
-
-    @app.route("/contact", methods=["GET", "POST"])
-    def contact():
-        if request.method == "POST":
-            name = request.form.get("name", "").strip()
-            return render_template(
-                "contact-us.html",
-                success_message=f"Thank you, {name or 'Gamer'}! Your message has been received by the LUGX Support Team.",
-            )
-        return render_template("contact-us.html")
 
 
 app = create_app()

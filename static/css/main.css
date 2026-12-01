@@ -987,4 +987,109 @@ body > main {
     }
 }
 
+/* Keep carousel rows scrollable horizontally without card-level scrolling. */
+.trending-games .container-trending-cards,
+.most-played .container-most-played-cards {
+    align-items: stretch;
+    overflow-y: visible;
+}
+
+.trending-games .container-trending-cards .trending-card,
+.most-played .container-most-played-cards .most-played-card {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: visible;
+}
+
+.trending-games .container-trending-cards .trending-card {
+    height: 422px;
+}
+
+.most-played .container-most-played-cards .most-played-card {
+    height: 380px;
+}
+
+.trending-games .container-trending-cards .trending-card .main-image,
+.most-played .container-most-played-cards .most-played-card > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    flex: 0 0 auto;
+    aspect-ratio: 4 / 3;
+    border-radius: 20px 20px 0 0;
+    object-fit: cover;
+}
+
+.trending-games .container-trending-cards .trending-card .trending-card-content,
+.most-played .container-most-played-cards .most-played-card .most-played-card-content {
+    display: flex;
+    min-width: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.trending-games .container-trending-cards .trending-card .trending-card-content {
+    padding: 20px 20px 64px;
+}
+
+.trending-games .container-trending-cards .trending-card .trending-card-content h3,
+.most-played .container-most-played-cards .most-played-card .most-played-card-content h3 {
+    display: -webkit-box;
+    min-height: 2.7em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.35;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+.trending-games .container-trending-cards .trending-card .trending-card-content p,
+.most-played .container-most-played-cards .most-played-card .most-played-card-content p {
+    display: -webkit-box;
+    min-height: 2.6em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.3;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+.trending-games .container-trending-cards .trending-card .trending-card-link {
+    top: auto;
+    right: 20px;
+    bottom: 20px;
+}
+
+.most-played .container-most-played-cards .most-played-card .most-played-card-content {
+    padding-bottom: 70px;
+}
+
+.most-played .container-most-played-cards .most-played-card .most-played-card-content .most-played-btn {
+    top: auto;
+    right: 20px;
+    bottom: 20px;
+    margin-top: 0;
+}
+
+@media (max-width: 992px) {
+    .trending-games .container-trending-cards .trending-card,
+    .most-played .container-most-played-cards .most-played-card {
+        height: auto;
+    }
+
+    .trending-games .container-trending-cards .trending-card {
+        min-height: 422px;
+    }
+
+    .most-played .container-most-played-cards .most-played-card {
+        min-height: 380px;
+    }
+}
+
 

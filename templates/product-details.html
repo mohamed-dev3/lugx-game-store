@@ -21,7 +21,7 @@
         <section class="product-details-hero">
             
             <div class="product-image">
-                <img src="{{ game_image }}" alt="{{ game_title }}" class="game-image">
+                <img src="{{ game_image if game_image.startswith('/') or game_image.startswith('http') else '/' + game_image }}" alt="{{ game_title }}" class="game-image">
             </div>
 
             
